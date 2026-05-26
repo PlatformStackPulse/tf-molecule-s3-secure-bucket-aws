@@ -144,14 +144,14 @@ No providers.
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_bucket"></a> [bucket](#module\_bucket) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-aws.git | main |
-| <a name="module_encryption"></a> [encryption](#module\_encryption) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws.git | main |
-| <a name="module_lifecycle"></a> [lifecycle](#module\_lifecycle) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-lifecycle-configuration-aws.git | main |
-| <a name="module_logging"></a> [logging](#module\_logging) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-logging-aws.git | main |
-| <a name="module_policy"></a> [policy](#module\_policy) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-policy-aws.git | main |
-| <a name="module_public_access_block"></a> [public\_access\_block](#module\_public\_access\_block) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-public-access-block-aws.git | main |
+| <a name="module_bucket"></a> [bucket](#module\_bucket) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-aws.git | v1.0.3 |
+| <a name="module_encryption"></a> [encryption](#module\_encryption) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws.git | v1.0.0 |
+| <a name="module_lifecycle"></a> [lifecycle](#module\_lifecycle) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-lifecycle-configuration-aws.git | v1.0.0 |
+| <a name="module_logging"></a> [logging](#module\_logging) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-logging-aws.git | v1.0.0 |
+| <a name="module_policy"></a> [policy](#module\_policy) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-policy-aws.git | v1.0.0 |
+| <a name="module_public_access_block"></a> [public\_access\_block](#module\_public\_access\_block) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-public-access-block-aws.git | v1.0.0 |
 | <a name="module_this"></a> [this](#module\_this) | git::https://github.com/PlatformStackPulse/tf-label.git | v1.0.0 |
-| <a name="module_versioning"></a> [versioning](#module\_versioning) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-versioning-aws.git | main |
+| <a name="module_versioning"></a> [versioning](#module\_versioning) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-versioning-aws.git | v1.0.0 |
 
 ### Resources
 
