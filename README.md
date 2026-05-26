@@ -3,12 +3,16 @@
 [![CI](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/actions/workflows/ci.yml/badge.svg)](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/actions/workflows/ci.yml)
 [![Release](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/actions/workflows/auto-release.yml/badge.svg)](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/actions/workflows/auto-release.yml)
 [![CodeQL](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/actions/workflows/codeql.yml/badge.svg)](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/actions/workflows/codeql.yml)
+[![Changelog](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/actions/workflows/changelog.yml/badge.svg)](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/actions/workflows/changelog.yml)
+[![Latest Release](https://img.shields.io/github/v/release/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws?sort=semver)](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/releases)
+![Terraform](https://img.shields.io/badge/terraform-%3E%3D1.6.0-blueviolet?logo=terraform)
+![License](https://img.shields.io/github/license/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws)
 
 ---
 
 ## Purpose
 
-A production-ready S3 bucket molecule that composes multiple atoms to deliver a secure-by-default storage solution. Provides encryption, versioning, public access blocking, and SSL-only access in a single module call.
+A production-ready S3 bucket molecule that composes multiple atoms to deliver a secure-by-default storage solution. Provides encryption, versioning, public access blocking, and SSL-only access in a single module call. Designed for workloads requiring data-at-rest protection, audit compliance, and tamper-proof object history.
 
 ## Architecture
 
@@ -43,12 +47,12 @@ A production-ready S3 bucket molecule that composes multiple atoms to deliver a 
 
 | In Scope | Out of Scope |
 |----------|--------------|
-| Bucket creation with tf-label naming | CORS configuration (add separately) |
-| Public access block (all 4 controls) | Website hosting (add separately) |
-| Server-side encryption (KMS default) | Event notifications (add separately) |
+| Bucket creation with tf-label naming | CORS configuration (→ `tf-molecule-s3-static-site-aws`) |
+| Public access block (all 4 controls) | Website hosting (→ `tf-molecule-s3-static-site-aws`) |
+| Server-side encryption (KMS default) | Event notifications (→ `tf-molecule-s3-event-pipeline-aws`) |
 | Object versioning (Enabled default) | Replication configuration |
 | Bucket policy (SSL enforcement) | Object lock |
-| Access logging (optional) | CloudFront distribution |
+| Access logging (optional) | CloudFront distribution (→ `tf-molecule-s3-web-hosting-aws`) |
 | Lifecycle rules (optional) | Cross-account access |
 
 ## Features
@@ -60,6 +64,7 @@ A production-ready S3 bucket molecule that composes multiple atoms to deliver a 
 - **Custom policy support** — override default SSL-only policy
 - **CMK support** — bring your own KMS key for encryption
 - **Single call** — one module block gives you a fully-secured bucket
+- **Context propagation** — inherits namespace, environment, stage, name via tf-label
 
 ## Usage
 
@@ -105,10 +110,6 @@ module "secure_bucket" {
         { days = 90, storage_class = "GLACIER" }
       ]
       expiration_days = 365
-    },
-    {
-      id = "cleanup-multipart"
-      abort_incomplete_multipart_upload_days = 7
     }
   ]
 }
@@ -125,6 +126,17 @@ module "secure_bucket" {
 | [`tf-atom-s3-bucket-policy-aws`](https://github.com/PlatformStackPulse/tf-atom-s3-bucket-policy-aws) | Bucket policy | SSL-only enforcement |
 | [`tf-atom-s3-bucket-logging-aws`](https://github.com/PlatformStackPulse/tf-atom-s3-bucket-logging-aws) | Access logging | Disabled (set target to enable) |
 | [`tf-atom-s3-bucket-lifecycle-configuration-aws`](https://github.com/PlatformStackPulse/tf-atom-s3-bucket-lifecycle-configuration-aws) | Lifecycle rules | Disabled (set rules to enable) |
+
+## CI/CD Workflows
+
+| Workflow | Trigger | Purpose |
+|----------|---------|---------|
+| `ci.yml` | Push/PR to main, feature branches | Format, validate, lint, test, security |
+| `auto-release.yml` | CI passes on main | Semantic version tag + GitHub Release + artifacts |
+| `preview-release.yml` | CI passes on feature branch | Pre-release tag for testing |
+| `codeql.yml` | Weekly + push main | SAST security analysis |
+| `changelog.yml` | Push main | Auto-update CHANGELOG.md |
+| `dependencies.yml` | Weekly | Check for provider updates |
 
 ## Module Documentation
 
@@ -204,3 +216,10 @@ No resources.
 | <a name="output_encryption_algorithm"></a> [encryption\_algorithm](#output\_encryption\_algorithm) | Encryption algorithm in use |
 | <a name="output_versioning_status"></a> [versioning\_status](#output\_versioning\_status) | Versioning status |
 <!-- END_TF_DOCS -->
+
+## Contributing
+
+1. Create a feature branch from `main`
+2. Run `make fmt && make lint && make docs && make test`
+3. Submit a PR — CI must pass before merge
+4. Squash merge to `main` triggers auto-release
