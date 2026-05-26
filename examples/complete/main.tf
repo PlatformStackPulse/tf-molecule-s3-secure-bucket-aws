@@ -32,7 +32,7 @@ module "secure_bucket" {
       }]
     },
     {
-      id = "cleanup-multipart"
+      id                                     = "cleanup-multipart"
       abort_incomplete_multipart_upload_days = 7
     }
   ]
