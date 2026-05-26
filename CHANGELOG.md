@@ -1,6 +1,26 @@
 # Changelog
 
 
+<a name="v1.1.2-fix-readme-structure.17"></a>
+## [v1.1.2-fix-readme-structure.17](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/compare/v1.1.1...v1.1.2-fix-readme-structure.17) (2026-05-26)
+
+### Documentation
+
+- align README structure with atom pattern ([30a9dab](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/commit/30a9dabf775fecf7723e8292fe7906894d4518a5))
+
+
+<a name="v1.1.1"></a>
+## [v1.1.1](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/compare/v1.1.1-fix-remove-enabled-passthrough.14...v1.1.1) (2026-05-26)
+
+### Bug Fixes
+
+- remove enabled passthrough to child atoms ([#3](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/issues/3)) ([3151791](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/commit/31517914901aa7707adf258073765f15ccd342d2))
+
+### Documentation
+
+- **changelog:** update CHANGELOG.md [skip ci] ([ab4986f](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/commit/ab4986f4555827076a6f30771504f3e317b37a93))
+
+
 <a name="v1.1.1-fix-remove-enabled-passthrough.14"></a>
 ## [v1.1.1-fix-remove-enabled-passthrough.14](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/compare/v1.1.0...v1.1.1-fix-remove-enabled-passthrough.14) (2026-05-26)
 
