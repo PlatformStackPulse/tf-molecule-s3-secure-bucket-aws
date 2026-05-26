@@ -1,6 +1,26 @@
 # Changelog
 
 
+<a name="v1.1.1-fix-remove-enabled-passthrough.14"></a>
+## [v1.1.1-fix-remove-enabled-passthrough.14](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/compare/v1.1.0...v1.1.1-fix-remove-enabled-passthrough.14) (2026-05-26)
+
+### Bug Fixes
+
+- remove enabled passthrough to child atoms ([fb940f5](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/commit/fb940f5282fdab7645d91dc75603bd83b0c3adc8))
+
+
+<a name="v1.1.0"></a>
+## [v1.1.0](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/compare/v1.0.1-fix-ci-pipeline-fixes.11...v1.1.0) (2026-05-26)
+
+### Bug Fixes
+
+- resolve CI pipeline failures ([#2](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/issues/2)) ([d3a9588](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/commit/d3a9588e41f588456d68e94459838755c9e9ee16))
+
+### Documentation
+
+- **changelog:** update CHANGELOG.md [skip ci] ([6a88099](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/commit/6a880997469b00b0c13ca212d65b896e49c59ebc))
+
+
 <a name="v1.0.1-fix-ci-pipeline-fixes.11"></a>
 ## [v1.0.1-fix-ci-pipeline-fixes.11](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/compare/v1.0.1-fix-ci-pipeline-fixes.9...v1.0.1-fix-ci-pipeline-fixes.11) (2026-05-26)
 
