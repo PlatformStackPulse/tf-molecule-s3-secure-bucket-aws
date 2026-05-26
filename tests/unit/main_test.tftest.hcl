@@ -1,18 +1,38 @@
-# Unit Tests for Example Module
-#
-# These tests use mock providers — no real AWS calls are made.
-# Run with: terraform test
-# Run verbose: terraform test -verbose
-# Run specific: terraform test -run "test_name"
-
 mock_provider "aws" {}
 
-# ---------------------------------------------------------------------------
-# Test: Module creates resources with valid inputs
-# ---------------------------------------------------------------------------
-# variables {
-#   name        = "test-bucket"
-#   environment = "dev"
-#   namespace   = "unit"
-#   enabled     = true
-# }
+run "creates_secure_bucket_with_defaults" {
+  variables {
+    name        = "test"
+    environment = "dev"
+    namespace   = "unit"
+  }
+
+  assert {
+    condition     = output.bucket_id != null
+    error_message = "bucket_id should not be null"
+  }
+
+  assert {
+    condition     = output.encryption_algorithm == "aws:kms"
+    error_message = "Should default to KMS encryption"
+  }
+
+  assert {
+    condition     = output.versioning_status == "Enabled"
+    error_message = "Should default to enabled versioning"
+  }
+}
+
+run "creates_nothing_when_disabled" {
+  variables {
+    name        = "test"
+    environment = "dev"
+    namespace   = "unit"
+    enabled     = false
+  }
+
+  assert {
+    condition     = output.bucket_id == null
+    error_message = "bucket_id should be null when disabled"
+  }
+}

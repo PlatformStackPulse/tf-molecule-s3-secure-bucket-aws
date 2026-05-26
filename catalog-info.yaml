@@ -1,23 +1,31 @@
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
-  name: ${{ values.name | default("terraform-aws-CHANGEME") }}
-  description: ${{ values.description | default("Terraform module for CHANGEME") }}
+  name: tf-molecule-s3-secure-bucket-aws
+  description: "Terraform molecule: Secure S3 Bucket - production-ready bucket with encryption, versioning, public access block, and SSL enforcement"
   annotations:
-    github.com/project-slug: PlatformStackPulse/${{ values.name | default("terraform-aws-CHANGEME") }}
+    github.com/project-slug: PlatformStackPulse/tf-molecule-s3-secure-bucket-aws
     backstage.io/techdocs-ref: dir:.
   tags:
     - terraform
     - aws
-    - infrastructure
+    - molecule
+    - s3
+    - security
   links:
-    - url: https://github.com/PlatformStackPulse/${{ values.name | default("terraform-aws-CHANGEME") }}
+    - url: https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws
       title: GitHub Repository
       icon: github
 spec:
   type: terraform-module
   lifecycle: production
-  owner: ${{ values.owner | default("platform-team") }}
-  system: ${{ values.system | default("infrastructure") }}
+  owner: platform-team
+  system: terraform-molecules
   dependsOn:
-    - resource: terraform-module:PlatformStackPulse/tf-label
+    - component:tf-atom-s3-bucket-aws
+    - component:tf-atom-s3-bucket-public-access-block-aws
+    - component:tf-atom-s3-bucket-encryption-aws
+    - component:tf-atom-s3-bucket-versioning-aws
+    - component:tf-atom-s3-bucket-policy-aws
+    - component:tf-atom-s3-bucket-logging-aws
+    - component:tf-atom-s3-bucket-lifecycle-configuration-aws
