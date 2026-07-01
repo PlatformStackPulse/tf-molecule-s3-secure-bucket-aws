@@ -72,7 +72,7 @@ A production-ready S3 bucket molecule that composes multiple atoms to deliver a 
 
 ```hcl
 module "secure_bucket" {
-  source = "github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws?ref=v1.0.0"
+  source = "git::https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws.git?ref=v1.0.0"
 
   namespace   = "myorg"
   environment = "production"
@@ -84,7 +84,7 @@ module "secure_bucket" {
 
 ```hcl
 module "secure_bucket" {
-  source = "github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws?ref=v1.0.0"
+  source = "git::https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws.git?ref=v1.0.0"
 
   namespace   = "myorg"
   environment = "production"
@@ -216,6 +216,31 @@ No resources.
 | <a name="output_encryption_algorithm"></a> [encryption\_algorithm](#output\_encryption\_algorithm) | Encryption algorithm in use |
 | <a name="output_versioning_status"></a> [versioning\_status](#output\_versioning\_status) | Versioning status |
 <!-- END_TF_DOCS -->
+
+## Tests
+
+Unit tests run with the native `terraform test` framework against a mocked AWS
+provider — no credentials and no real infrastructure required. They plan the
+module and assert on values that are known at plan time (the `enabled` flag and
+input pass-through outputs such as `encryption_algorithm` and
+`versioning_status`), covering the enabled path, a custom-encryption override,
+and the `enabled = false` no-op path.
+
+```bash
+make test-unit
+# or directly:
+terraform init -backend=false
+terraform test -test-directory=tests/unit -verbose
+```
+
+Integration tests (which provision real AWS resources and require credentials)
+live under `tests/integration` and run with:
+
+```bash
+make test-integration
+# or directly:
+terraform test -test-directory=tests/integration -verbose
+```
 
 ## Contributing
 
