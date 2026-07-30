@@ -1,6 +1,19 @@
 # Changelog
 
 
+<a name="v1.1.2-fix-bump-lifecycle-atom-v1-1-1.21"></a>
+## [v1.1.2-fix-bump-lifecycle-atom-v1-1-1.21](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/compare/v1.1.2-fix-readme-structure.17...v1.1.2-fix-bump-lifecycle-atom-v1-1-1.21) (2026-07-30)
+
+### Bug Fixes
+
+- bump lifecycle atom to v1.1.1 (fixes deprecated .id warning) ([2d08af1](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/commit/2d08af1f972f2903a77d639f4e895436e7649396))
+
+### Documentation
+
+- align README structure with atom pattern ([#4](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/issues/4)) ([0f62e63](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/commit/0f62e63023973817cd6e68f25a590a3e2c8144e7))
+- **changelog:** update CHANGELOG.md [skip ci] ([4832c5c](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/commit/4832c5c91a4a21363ed9c373a3938ec1a75df1c1))
+
+
 <a name="v1.1.2-fix-readme-structure.17"></a>
 ## [v1.1.2-fix-readme-structure.17](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/compare/v1.1.1...v1.1.2-fix-readme-structure.17) (2026-05-26)
 
