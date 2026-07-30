@@ -96,7 +96,7 @@ module "logging" {
 
 # --- Lifecycle Configuration (optional) ---
 module "lifecycle" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-lifecycle-configuration-aws.git?ref=c7501f6c88a1d72dcf01c360416c1447f691f07d"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-lifecycle-configuration-aws.git?ref=d9d3e7b730bba4e0b60192a1d20f515102e0d7c4" # v1.1.1
   count  = length(var.lifecycle_rules) > 0 ? 1 : 0
 
   context         = module.this.context

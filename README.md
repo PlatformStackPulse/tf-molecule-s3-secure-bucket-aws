@@ -159,7 +159,7 @@ No providers.
 |------|--------|---------|
 | <a name="module_bucket"></a> [bucket](#module\_bucket) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-aws.git | ad2f7ac361eb89f873afe25769246898eb1e34ba |
 | <a name="module_encryption"></a> [encryption](#module\_encryption) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws.git | 5b5eb7daec3e4181d3d489e2bc82f20fba3dbbb1 |
-| <a name="module_lifecycle"></a> [lifecycle](#module\_lifecycle) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-lifecycle-configuration-aws.git | c7501f6c88a1d72dcf01c360416c1447f691f07d |
+| <a name="module_lifecycle"></a> [lifecycle](#module\_lifecycle) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-lifecycle-configuration-aws.git | d9d3e7b730bba4e0b60192a1d20f515102e0d7c4 |
 | <a name="module_logging"></a> [logging](#module\_logging) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-logging-aws.git | a06d7acb1baf93e01bd75d9bf0ed1319489a175f |
 | <a name="module_policy"></a> [policy](#module\_policy) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-policy-aws.git | cb0244b0055570d82b2d4ddcf464a3d472486fbb |
 | <a name="module_public_access_block"></a> [public\_access\_block](#module\_public\_access\_block) | git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-public-access-block-aws.git | e74f430fa513facc43ca4eb7a2e6df9c5a73c03c |
