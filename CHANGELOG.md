@@ -1,6 +1,26 @@
 # Changelog
 
 
+<a name="v1.1.3-fix-release-tag-references.24"></a>
+## [v1.1.3-fix-release-tag-references.24](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/compare/v1.1.2...v1.1.3-fix-release-tag-references.24) (2026-12-27)
+
+### Bug Fixes
+
+- pin atoms to release tags ([76ce2ae](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/commit/76ce2aee1bf0b328c6fe3571c24e28af2bcca06f))
+
+
+<a name="v1.1.2"></a>
+## [v1.1.2](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/compare/v1.1.2-fix-bump-lifecycle-atom-v1-1-1.21...v1.1.2) (2026-07-30)
+
+### Bug Fixes
+
+- bump lifecycle atom to v1.1.1 (fixes deprecated .id warning) ([#5](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/issues/5)) ([d3b6e52](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/commit/d3b6e5292546eea00fd42a6b4554775b850bc81c))
+
+### Documentation
+
+- **changelog:** update CHANGELOG.md [skip ci] ([16945d8](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/commit/16945d8048e8af55cd9e4310abbc59c77d4f8309))
+
+
 <a name="v1.1.2-fix-bump-lifecycle-atom-v1-1-1.21"></a>
 ## [v1.1.2-fix-bump-lifecycle-atom-v1-1-1.21](https://github.com/PlatformStackPulse/tf-molecule-s3-secure-bucket-aws/compare/v1.1.2-fix-readme-structure.17...v1.1.2-fix-bump-lifecycle-atom-v1-1-1.21) (2026-07-30)
 
